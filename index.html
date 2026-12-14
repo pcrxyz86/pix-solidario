@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIX Solidário 🧡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a56, #ff6b6b, #ff477e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: gradientShift 12s ease infinite;
+            background-size: 300% 300%;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: white;
+            border-radius: 25px;
+            padding: 35px 25px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .container:hover {
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            animation: textGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlow {
+            from { text-shadow: 0 0 5px rgba(255, 71, 126, 0.3); }
+            to { text-shadow: 0 0 20px rgba(255, 71, 126, 0.8), 0 0 30px rgba(255, 107, 107, 0.5); }
+        }
+
+        .coracao {
+            font-size: 3rem;
+            animation: pulsar 1s infinite, float 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes pulsar {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: 20px 0;
+            animation: fadeIn 1.2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .botao-doar {
+            background: linear-gradient(135deg, #ff477e, #ff6b6b);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: pulseButton 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .botao-doar::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .botao-doar:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .botao-doar:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 25px rgba(255, 71, 126, 0.5);
+        }
+
+        @keyframes pulseButton {
+            0% { box-shadow: 0 0 0 0 rgba(255, 71, 126, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 71, 126, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 71, 126, 0); }
+        }
+
+        .area-pix {
+            display: none;
+            margin-top: 25px;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .qr-code {
+            width: 220px;
+            height: 220px;
+            background: #f3f3f3;
+            border: 3px solid #ff477e;
+            border-radius: 15px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: rotateBorder 3s linear infinite, pulseQr 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .qr-code:hover {
+            transform: scale(1.05);
+        }
+
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        @keyframes rotateBorder {
+            0% { border-color: #ff477e; }
+            25% { border-color: #ff9a56; }
+            50% { border-color: #ff6b6b; }
+            75% { border-color: #ff477e; }
+            100% { border-color: #ff9a56; }
+        }
+
+        @keyframes pulseQr {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 71, 126, 0.4); }
+            50% { box-shadow: 0 0 25px 5px rgba(255, 71, 126, 0.3); }
+        }
+
+        .chave-pix {
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            color: #333;
+            word-break: break-all;
+            font-size: 0.85rem;
+            transition: background 0.3s ease;
+            animation: shimmer 2.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background: #f8f8f8; }
+            50% { background: #f0f0f0; }
+            100% { background: #f8f8f8; }
+        }
+
+        .botao-copiar {
+            margin-top: 12px;
+            background: #ff9a56;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .botao-copiar:hover {
+            background: #ff6b6b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 154, 86, 0.4);
+        }
+
+        .botao-copiar:active {
+            transform: translateY(0);
+        }
+
+        .sucesso {
+            display: none;
+            margin-top: 25px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .mensagem-sucesso {
+            animation: agradecimento 2s ease;
+        }
+
+        @keyframes agradecimento {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .botao-concluir {
+            margin-top: 20px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: bounceIn 0.6s ease;
+        }
+
+        .botao-concluir:hover {
+            background: #27ae60;
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(46, 204, 113, 0.5);
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .confete {
+            position: fixed;
+            top: -10px;
+            width: 10px;
+            height: 10px;
+            background: #ff477e;
+            animation: fall linear forwards;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 18px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .qr-code {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="coracao">🧡</div>
+        <h1>PIX Solidário</h1>
+        <p>
+            Muito obrigado por ter o coração tão generoso em querer ajudar! 💛<br>
+            Cada valor, por menor que pareça, faz uma diferença enorme na vida de quem precisa.<br>
+            Sua bondade ilumina o caminho de muitas pessoas. Que Deus abençoe grandemente você! 🙏
+        </p>
+        <button class="botao-doar" onclick="mostrarPix()">QUERO DOAR</button>
+
+        <div class="area-pix" id="areaPix">
+            <div class="qr-code" id="qrCodeContainer">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=00020126580014BR.GOV.BCB.PIX01368d5ac7f1-719c-4120-a630-eedd50d86a265204000053039865802BR5919Pedro%20Cezar%20Ribeiro6009SAO%20PAULO62140510IXR4rF1aOm63045E9D" alt="QR Code PIX">
+            </div>
+            <p>Ou copie o código PIX abaixo:</p>
+            <div class="chave-pix" id="chavePix">00020126580014BR.GOV.BCB.PIX01368d5ac7f1-719c-4120-a630-eedd50d86a265204000053039865802BR5919Pedro Cezar Ribeiro6009SAO PAULO62140510IXR4rF1aOm63045E9D</div>
+            <button class="botao-copiar" onclick="copiarChave()">📋 Copiar Código PIX</button>
+            <br><br>
+            <button class="botao-concluir" onclick="doacaoConcluida()">✅ Já fiz minha doação!</button>
+        </div>
+
+        <div class="sucesso" id="sucesso">
+            <div class="mensagem-sucesso">
+                <div class="coracao">💛</div>
+                <h1>Muito Obrigado! 🥹</h1>
+                <p>
+                    A sua generosidade tocou profundamente nossos corações! 🧡<br>
+                    Que o universo retorne em dobro toda essa bondade que você acabou de espalhar.<br>
+                    Você é uma pessoa iluminada! Que Deus te proteja e te abençoe sempre! 🙏✨
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function mostrarPix() {
+            const areaPix = document.getElementById('areaPix');
+            if (areaPix.style.display === 'block') {
+                areaPix.style.display = 'none';
+                return;
+            }
+            areaPix.style.display = 'block';
+            areaPix.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function copiarChave() {
+            const chave = document.getElementById('chavePix').innerText;
+            navigator.clipboard.writeText(chave).then(() => {
+                alert('✅ Código PIX copiado com sucesso!');
+            }).catch(() => {
+                const textarea = document.createElement('textarea');
+                textarea.value = chave;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                alert('✅ Código PIX copiado com sucesso!');
+            });
+        }
+
+        function doacaoConcluida() {
+            document.getElementById('areaPix').style.display = 'none';
+            const sucesso = document.getElementById('sucesso');
+            sucesso.style.display = 'block';
+            sucesso.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            criarConfetes();
+        }
+
+        function criarConfetes() {
+            const cores = ['#ff477e', '#ff9a56', '#ff6b6b', '#2ecc71', '#f1c40f', '#9b59b6', '#3498db'];
+            for (let i = 0; i < 80; i++) {
+                const confete = document.createElement('div');
+                confete.classList.add('confete');
+                confete.style.left = Math.random() * 100 + 'vw';
+                confete.style.backgroundColor = cores[Math.floor(Math.random() * cores.length)];
+                confete.style.width = Math.random() * 8 + 5 + 'px';
+                confete.style.height = Math.random() * 8 + 5 + 'px';
+                confete.style.animationDuration = Math.random() * 2 + 2 + 's';
+                confete.style.animationDelay = Math.random() * 1.5 + 's';
+                confete.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                document.body.appendChild(confete);
+                setTimeout(() => {
+                    confete.remove();
+                }, 4000);
+            }
+        }
+
+        document.querySelector('.container').addEventListener('mouseenter', () => {
+            const coracao = document.querySelector('.coracao');
+            if (coracao) {
+                coracao.style.animation = 'pulsar 0.5s infinite, float 1.5s ease-in-out infinite';
+            }
+        });
+
+        document.querySelector('.container').addEventListener('mouseleave', () => {
+            const coracao = document.querySelector('.coracao');
+            if (coracao) {
+                coracao.style.animation = 'pulsar 1s infinite, float 3s ease-in-out infinite';
+            }
+        });
+    </script>
+</body>
+</html>
